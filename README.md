@@ -75,14 +75,7 @@ Press `F5` or click **Start** in Visual Studio to launch the API locally on IIS 
 
 ---
 
-## Replacing Your Current `README.md`
 
-Run this in your PowerShell terminal inside `D:\ahmad\7th\MAP\ApiDropbox` after saving the updated `README.md`:
-
-```powershell
-git add README.md
-git commit -m "Update README.md with project documentation"
-git push origin main
 
 ```
 
