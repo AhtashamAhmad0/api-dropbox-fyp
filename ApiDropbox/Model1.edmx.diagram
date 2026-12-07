@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5f788b2936334e098f0ee6865876d331" Name="Diagram1" ZoomLevel="85">
+        <EntityTypeShape EntityType="DropboxDBModel.file_shares" Width="1.5" PointX="3" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.file" Width="1.5" PointX="5.25" PointY="13.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.folder_shares" Width="1.5" PointX="8.25" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.folder" Width="1.5" PointX="3" PointY="18.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.starred_files" Width="1.5" PointX="7.5" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.starred_folders" Width="1.5" PointX="5.25" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.upload" Width="1.5" PointX="10.5" PointY="11.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DropboxDBModel.user" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <AssociationConnector Association="DropboxDBModel.FK__file_shar__file___6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__file_shar__share__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__file_shar__share__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__files__folder_id__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__files__uploader___66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__starred_f__file___7B5B524B" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__uploads__file_id__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__folder_sh__folde__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__folder_sh__share__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__folder_sh__share__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__folders__owner_i__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__starred_f__folde__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK_Folder_Parent" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__starred_f__user___7A672E12" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__starred_f__user___7E37BEF6" ManuallyRouted="false" />
+        <AssociationConnector Association="DropboxDBModel.FK__uploads__user_id__71D1E811" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="DropboxDBModel.activity" Width="1.5" PointX="3" PointY="12.25" />
+        <AssociationConnector Association="DropboxDBModel.FK_Activity_Actor" />
+        <AssociationConnector Association="DropboxDBModel.FK_Activity_User" />
+        <EntityTypeShape EntityType="DropboxDBModel.UserDevice" Width="1.5" PointX="0.75" PointY="0.75" />
+        <AssociationConnector Association="DropboxDBModel.FK_UserDevices_Users" />
+        <EntityTypeShape EntityType="DropboxDBModel.trash_items" Width="1.5" PointX="3.375" PointY="0.75" />
+        <EntityTypeShape EntityType="DropboxDBModel.feedback" Width="1.5" PointX="3.375" PointY="3.75" />
+        <AssociationConnector Association="DropboxDBModel.FK_feedback_users" />
+        <EntityTypeShape EntityType="DropboxDBModel.user_hidden_items" Width="1.5" PointX="3" PointY="23.25" />
+        <AssociationConnector Association="DropboxDBModel.FK_hidden_user" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

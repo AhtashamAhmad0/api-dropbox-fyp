@@ -1,0 +1,1236 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="DropboxDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="activities">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="actor_id" Type="int" Nullable="false" />
+          <Property Name="action" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="entity_type" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="entity_id" Type="int" Nullable="false" />
+          <Property Name="created_at" Type="datetime" />
+          <Property Name="is_read" Type="bit" />
+          <Property Name="description" Type="varchar" MaxLength="255" />
+          <Property Name="permission" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="feedback">
+          <Key>
+            <PropertyRef Name="feedback_id" />
+          </Key>
+          <Property Name="feedback_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="message" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="created_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="file_shares">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="file_id" Type="int" Nullable="false" />
+          <Property Name="shared_to" Type="int" Nullable="false" />
+          <Property Name="shared_by" Type="int" Nullable="false" />
+          <Property Name="can_view" Type="bit" />
+          <Property Name="can_edit" Type="bit" />
+        </EntityType>
+        <EntityType Name="files">
+          <Key>
+            <PropertyRef Name="file_id" />
+          </Key>
+          <Property Name="file_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="type" Type="varchar" MaxLength="50" />
+          <Property Name="path" Type="varchar" MaxLength="500" />
+          <Property Name="folder_id" Type="int" />
+          <Property Name="uploader_id" Type="int" Nullable="false" />
+          <Property Name="created_at" Type="datetime" />
+          <Property Name="file_size" Type="bigint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="folder_shares">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="folder_id" Type="int" Nullable="false" />
+          <Property Name="shared_to" Type="int" Nullable="false" />
+          <Property Name="shared_by" Type="int" Nullable="false" />
+          <Property Name="can_view" Type="bit" Nullable="false" />
+          <Property Name="can_edit" Type="bit" Nullable="false" />
+          <Property Name="shared_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="folders">
+          <Key>
+            <PropertyRef Name="folder_id" />
+          </Key>
+          <Property Name="folder_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="path" Type="varchar" MaxLength="500" />
+          <Property Name="created_date" Type="date" />
+          <Property Name="created_time" Type="time" Precision="7" />
+          <Property Name="owner_id" Type="int" Nullable="false" />
+          <Property Name="parent_id" Type="int" />
+        </EntityType>
+        <EntityType Name="starred_files">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="file_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="starred_folders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="folder_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="trash_items">
+          <Key>
+            <PropertyRef Name="trash_id" />
+          </Key>
+          <Property Name="trash_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="item_type" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="original_id" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="deleted_by" Type="int" Nullable="false" />
+          <Property Name="deleted_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="uploads">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="file_id" Type="int" Nullable="false" />
+          <Property Name="uploaded_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="user_hidden_items">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="item_type" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="item_id" Type="int" Nullable="false" />
+          <Property Name="hidden_at" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserDevices">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="DeviceName" Type="nvarchar" MaxLength="200" />
+          <Property Name="DeviceType" Type="nvarchar" MaxLength="50" />
+          <Property Name="IPAddress" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserAgent" Type="nvarchar" MaxLength="500" />
+          <Property Name="LastActive" Type="datetime" />
+          <Property Name="IsActive" Type="bit" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="first_name" Type="varchar" MaxLength="30" />
+          <Property Name="last_name" Type="varchar" MaxLength="30" />
+          <Property Name="email" Type="varchar" MaxLength="30" Nullable="false" />
+          <Property Name="password" Type="varchar(max)" Nullable="false" />
+          <Property Name="is_active" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__file_shar__file___6C190EBB">
+          <End Role="files" Type="Self.files" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_shar__share__6D0D32F4">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="shared_to" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_shar__share__6E01572D">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="shared_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__files__folder_id__656C112C">
+          <End Role="folders" Type="Self.folders" Multiplicity="0..1" />
+          <End Role="files" Type="Self.files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="files">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__files__uploader___66603565">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="files" Type="Self.files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="files">
+              <PropertyRef Name="uploader_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__folde__75A278F5">
+          <End Role="folders" Type="Self.folders" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__share__76969D2E">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="shared_to" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__share__778AC167">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="shared_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folders__owner_i__628FA481">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="folders" Type="Self.folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folders">
+              <PropertyRef Name="owner_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__file___7B5B524B">
+          <End Role="files" Type="Self.files" Multiplicity="1" />
+          <End Role="starred_files" Type="Self.starred_files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="starred_files">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__folde__7F2BE32F">
+          <End Role="folders" Type="Self.folders" Multiplicity="1" />
+          <End Role="starred_folders" Type="Self.starred_folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="starred_folders">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__user___7A672E12">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="starred_files" Type="Self.starred_files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="starred_files">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__user___7E37BEF6">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="starred_folders" Type="Self.starred_folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="starred_folders">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__uploads__file_id__72C60C4A">
+          <End Role="files" Type="Self.files" Multiplicity="1" />
+          <End Role="uploads" Type="Self.uploads" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="uploads">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__uploads__user_id__71D1E811">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="uploads" Type="Self.uploads" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="uploads">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Activity_Actor">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="activities" Type="Self.activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="activities">
+              <PropertyRef Name="actor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Activity_User">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="activities" Type="Self.activities" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="activities">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_feedback_users">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="feedback" Type="Self.feedback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="feedback">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Folder_Parent">
+          <End Role="folders" Type="Self.folders" Multiplicity="0..1" />
+          <End Role="folders1" Type="Self.folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="folders1">
+              <PropertyRef Name="parent_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_hidden_user">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="user_hidden_items" Type="Self.user_hidden_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="user_hidden_items">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserDevices_Users">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="UserDevices" Type="Self.UserDevices" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="UserDevices">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DropboxDBModelStoreContainer">
+          <EntitySet Name="activities" EntityType="Self.activities" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="feedback" EntityType="Self.feedback" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="file_shares" EntityType="Self.file_shares" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="files" EntityType="Self.files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="folder_shares" EntityType="Self.folder_shares" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="folders" EntityType="Self.folders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="starred_files" EntityType="Self.starred_files" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="starred_folders" EntityType="Self.starred_folders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="trash_items" EntityType="Self.trash_items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="uploads" EntityType="Self.uploads" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="user_hidden_items" EntityType="Self.user_hidden_items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserDevices" EntityType="Self.UserDevices" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__file_shar__file___6C190EBB" Association="Self.FK__file_shar__file___6C190EBB">
+            <End Role="files" EntitySet="files" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_shar__share__6D0D32F4" Association="Self.FK__file_shar__share__6D0D32F4">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_shar__share__6E01572D" Association="Self.FK__file_shar__share__6E01572D">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__files__folder_id__656C112C" Association="Self.FK__files__folder_id__656C112C">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="files" EntitySet="files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__files__uploader___66603565" Association="Self.FK__files__uploader___66603565">
+            <End Role="users" EntitySet="users" />
+            <End Role="files" EntitySet="files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__folde__75A278F5" Association="Self.FK__folder_sh__folde__75A278F5">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__share__76969D2E" Association="Self.FK__folder_sh__share__76969D2E">
+            <End Role="users" EntitySet="users" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__share__778AC167" Association="Self.FK__folder_sh__share__778AC167">
+            <End Role="users" EntitySet="users" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folders__owner_i__628FA481" Association="Self.FK__folders__owner_i__628FA481">
+            <End Role="users" EntitySet="users" />
+            <End Role="folders" EntitySet="folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__file___7B5B524B" Association="Self.FK__starred_f__file___7B5B524B">
+            <End Role="files" EntitySet="files" />
+            <End Role="starred_files" EntitySet="starred_files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__folde__7F2BE32F" Association="Self.FK__starred_f__folde__7F2BE32F">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="starred_folders" EntitySet="starred_folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__user___7A672E12" Association="Self.FK__starred_f__user___7A672E12">
+            <End Role="users" EntitySet="users" />
+            <End Role="starred_files" EntitySet="starred_files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__user___7E37BEF6" Association="Self.FK__starred_f__user___7E37BEF6">
+            <End Role="users" EntitySet="users" />
+            <End Role="starred_folders" EntitySet="starred_folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__uploads__file_id__72C60C4A" Association="Self.FK__uploads__file_id__72C60C4A">
+            <End Role="files" EntitySet="files" />
+            <End Role="uploads" EntitySet="uploads" />
+          </AssociationSet>
+          <AssociationSet Name="FK__uploads__user_id__71D1E811" Association="Self.FK__uploads__user_id__71D1E811">
+            <End Role="users" EntitySet="users" />
+            <End Role="uploads" EntitySet="uploads" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Activity_Actor" Association="Self.FK_Activity_Actor">
+            <End Role="users" EntitySet="users" />
+            <End Role="activities" EntitySet="activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Activity_User" Association="Self.FK_Activity_User">
+            <End Role="users" EntitySet="users" />
+            <End Role="activities" EntitySet="activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_feedback_users" Association="Self.FK_feedback_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="feedback" EntitySet="feedback" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Folder_Parent" Association="Self.FK_Folder_Parent">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="folders1" EntitySet="folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_hidden_user" Association="Self.FK_hidden_user">
+            <End Role="users" EntitySet="users" />
+            <End Role="user_hidden_items" EntitySet="user_hidden_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserDevices_Users" Association="Self.FK_UserDevices_Users">
+            <End Role="users" EntitySet="users" />
+            <End Role="UserDevices" EntitySet="UserDevices" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="DropboxDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="file_shares">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="file_id" Type="Int32" Nullable="false" />
+          <Property Name="shared_to" Type="Int32" Nullable="false" />
+          <Property Name="shared_by" Type="Int32" Nullable="false" />
+          <Property Name="can_view" Type="Boolean" />
+          <Property Name="can_edit" Type="Boolean" />
+          <NavigationProperty Name="file" Relationship="Self.FK__file_shar__file___6C190EBB" FromRole="file_shares" ToRole="files" />
+          <NavigationProperty Name="user" Relationship="Self.FK__file_shar__share__6D0D32F4" FromRole="file_shares" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.FK__file_shar__share__6E01572D" FromRole="file_shares" ToRole="users" />
+        </EntityType>
+        <EntityType Name="file">
+          <Key>
+            <PropertyRef Name="file_id" />
+          </Key>
+          <Property Name="file_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="path" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="folder_id" Type="Int32" />
+          <Property Name="uploader_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="file_shares" Relationship="Self.FK__file_shar__file___6C190EBB" FromRole="files" ToRole="file_shares" />
+          <NavigationProperty Name="folder" Relationship="Self.FK__files__folder_id__656C112C" FromRole="files" ToRole="folders" />
+          <NavigationProperty Name="user" Relationship="Self.FK__files__uploader___66603565" FromRole="files" ToRole="users" />
+          <NavigationProperty Name="starred_files" Relationship="Self.FK__starred_f__file___7B5B524B" FromRole="files" ToRole="starred_files" />
+          <NavigationProperty Name="uploads" Relationship="Self.FK__uploads__file_id__72C60C4A" FromRole="files" ToRole="uploads" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <Property Name="file_size" Type="Int64" Nullable="false" />
+        </EntityType>
+        <EntityType Name="folder_shares">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="folder_id" Type="Int32" Nullable="false" />
+          <Property Name="shared_to" Type="Int32" Nullable="false" />
+          <Property Name="shared_by" Type="Int32" Nullable="false" />
+          <Property Name="can_view" Type="Boolean" Nullable="false" />
+          <Property Name="can_edit" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="folder" Relationship="Self.FK__folder_sh__folde__75A278F5" FromRole="folder_shares" ToRole="folders" />
+          <NavigationProperty Name="user" Relationship="Self.FK__folder_sh__share__76969D2E" FromRole="folder_shares" ToRole="users" />
+          <NavigationProperty Name="user1" Relationship="Self.FK__folder_sh__share__778AC167" FromRole="folder_shares" ToRole="users" />
+          <Property Name="shared_at" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="folder">
+          <Key>
+            <PropertyRef Name="folder_id" />
+          </Key>
+          <Property Name="folder_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="path" Type="String" MaxLength="500" FixedLength="false" Unicode="false" />
+          <Property Name="created_date" Type="DateTime" Precision="0" />
+          <Property Name="created_time" Type="Time" Precision="7" />
+          <Property Name="owner_id" Type="Int32" Nullable="false" />
+          <Property Name="parent_id" Type="Int32" />
+          <NavigationProperty Name="files" Relationship="Self.FK__files__folder_id__656C112C" FromRole="folders" ToRole="files" />
+          <NavigationProperty Name="folder_shares" Relationship="Self.FK__folder_sh__folde__75A278F5" FromRole="folders" ToRole="folder_shares" />
+          <NavigationProperty Name="user" Relationship="Self.FK__folders__owner_i__628FA481" FromRole="folders" ToRole="users" />
+          <NavigationProperty Name="starred_folders" Relationship="Self.FK__starred_f__folde__7F2BE32F" FromRole="folders" ToRole="starred_folders" />
+          <NavigationProperty Name="folders1" Relationship="Self.FK_Folder_Parent" FromRole="folders" ToRole="folders1" />
+          <NavigationProperty Name="folder1" Relationship="Self.FK_Folder_Parent" FromRole="folders1" ToRole="folders" />
+        </EntityType>
+        <EntityType Name="starred_files">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="file_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="file" Relationship="Self.FK__starred_f__file___7B5B524B" FromRole="starred_files" ToRole="files" />
+          <NavigationProperty Name="user" Relationship="Self.FK__starred_f__user___7A672E12" FromRole="starred_files" ToRole="users" />
+        </EntityType>
+        <EntityType Name="starred_folders">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="folder_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="folder" Relationship="Self.FK__starred_f__folde__7F2BE32F" FromRole="starred_folders" ToRole="folders" />
+          <NavigationProperty Name="user" Relationship="Self.FK__starred_f__user___7E37BEF6" FromRole="starred_folders" ToRole="users" />
+        </EntityType>
+        <EntityType Name="upload">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="file_id" Type="Int32" Nullable="false" />
+          <Property Name="uploaded_at" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="file" Relationship="Self.FK__uploads__file_id__72C60C4A" FromRole="uploads" ToRole="files" />
+          <NavigationProperty Name="user" Relationship="Self.FK__uploads__user_id__71D1E811" FromRole="uploads" ToRole="users" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="first_name" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="last_name" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="30" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="file_shares" Relationship="Self.FK__file_shar__share__6D0D32F4" FromRole="users" ToRole="file_shares" />
+          <NavigationProperty Name="file_shares1" Relationship="Self.FK__file_shar__share__6E01572D" FromRole="users" ToRole="file_shares" />
+          <NavigationProperty Name="files" Relationship="Self.FK__files__uploader___66603565" FromRole="users" ToRole="files" />
+          <NavigationProperty Name="folder_shares" Relationship="Self.FK__folder_sh__share__76969D2E" FromRole="users" ToRole="folder_shares" />
+          <NavigationProperty Name="folder_shares1" Relationship="Self.FK__folder_sh__share__778AC167" FromRole="users" ToRole="folder_shares" />
+          <NavigationProperty Name="folders" Relationship="Self.FK__folders__owner_i__628FA481" FromRole="users" ToRole="folders" />
+          <NavigationProperty Name="starred_files" Relationship="Self.FK__starred_f__user___7A672E12" FromRole="users" ToRole="starred_files" />
+          <NavigationProperty Name="starred_folders" Relationship="Self.FK__starred_f__user___7E37BEF6" FromRole="users" ToRole="starred_folders" />
+          <NavigationProperty Name="uploads" Relationship="Self.FK__uploads__user_id__71D1E811" FromRole="users" ToRole="uploads" />
+          <NavigationProperty Name="activities" Relationship="DropboxDBModel.FK_Activity_Actor" FromRole="user" ToRole="activity" />
+          <NavigationProperty Name="activities1" Relationship="DropboxDBModel.FK_Activity_User" FromRole="user" ToRole="activity" />
+          <Property Name="is_active" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="UserDevices" Relationship="DropboxDBModel.FK_UserDevices_Users" FromRole="user" ToRole="UserDevice" />
+          <NavigationProperty Name="feedbacks" Relationship="DropboxDBModel.FK_feedback_users" FromRole="user" ToRole="feedback" />
+          <NavigationProperty Name="user_hidden_items" Relationship="DropboxDBModel.FK_hidden_user" FromRole="user" ToRole="user_hidden_items" />
+        </EntityType>
+        <Association Name="FK__file_shar__file___6C190EBB">
+          <End Role="files" Type="Self.file" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_shar__share__6D0D32F4">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="shared_to" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__file_shar__share__6E01572D">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="file_shares" Type="Self.file_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="file_shares">
+              <PropertyRef Name="shared_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__files__folder_id__656C112C">
+          <End Role="folders" Type="Self.folder" Multiplicity="0..1" />
+          <End Role="files" Type="Self.file" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="files">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__files__uploader___66603565">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="files" Type="Self.file" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="files">
+              <PropertyRef Name="uploader_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__file___7B5B524B">
+          <End Role="files" Type="Self.file" Multiplicity="1" />
+          <End Role="starred_files" Type="Self.starred_files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="starred_files">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__uploads__file_id__72C60C4A">
+          <End Role="files" Type="Self.file" Multiplicity="1" />
+          <End Role="uploads" Type="Self.upload" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="files">
+              <PropertyRef Name="file_id" />
+            </Principal>
+            <Dependent Role="uploads">
+              <PropertyRef Name="file_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__folde__75A278F5">
+          <End Role="folders" Type="Self.folder" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__share__76969D2E">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="shared_to" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folder_sh__share__778AC167">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="folder_shares" Type="Self.folder_shares" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folder_shares">
+              <PropertyRef Name="shared_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__folders__owner_i__628FA481">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="folders" Type="Self.folder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="folders">
+              <PropertyRef Name="owner_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__folde__7F2BE32F">
+          <End Role="folders" Type="Self.folder" Multiplicity="1" />
+          <End Role="starred_folders" Type="Self.starred_folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="starred_folders">
+              <PropertyRef Name="folder_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Folder_Parent">
+          <End Role="folders" Type="Self.folder" Multiplicity="0..1" />
+          <End Role="folders1" Type="Self.folder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="folders">
+              <PropertyRef Name="folder_id" />
+            </Principal>
+            <Dependent Role="folders1">
+              <PropertyRef Name="parent_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__user___7A672E12">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="starred_files" Type="Self.starred_files" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="starred_files">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__starred_f__user___7E37BEF6">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="starred_folders" Type="Self.starred_folders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="starred_folders">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__uploads__user_id__71D1E811">
+          <End Role="users" Type="Self.user" Multiplicity="1" />
+          <End Role="uploads" Type="Self.upload" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="uploads">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="DropboxDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="file_shares" EntityType="Self.file_shares" />
+          <EntitySet Name="files" EntityType="Self.file" />
+          <EntitySet Name="folder_shares" EntityType="Self.folder_shares" />
+          <EntitySet Name="folders" EntityType="Self.folder" />
+          <EntitySet Name="starred_files" EntityType="Self.starred_files" />
+          <EntitySet Name="starred_folders" EntityType="Self.starred_folders" />
+          <EntitySet Name="uploads" EntityType="Self.upload" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <AssociationSet Name="FK__file_shar__file___6C190EBB" Association="Self.FK__file_shar__file___6C190EBB">
+            <End Role="files" EntitySet="files" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_shar__share__6D0D32F4" Association="Self.FK__file_shar__share__6D0D32F4">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__file_shar__share__6E01572D" Association="Self.FK__file_shar__share__6E01572D">
+            <End Role="users" EntitySet="users" />
+            <End Role="file_shares" EntitySet="file_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__files__folder_id__656C112C" Association="Self.FK__files__folder_id__656C112C">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="files" EntitySet="files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__files__uploader___66603565" Association="Self.FK__files__uploader___66603565">
+            <End Role="users" EntitySet="users" />
+            <End Role="files" EntitySet="files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__file___7B5B524B" Association="Self.FK__starred_f__file___7B5B524B">
+            <End Role="files" EntitySet="files" />
+            <End Role="starred_files" EntitySet="starred_files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__uploads__file_id__72C60C4A" Association="Self.FK__uploads__file_id__72C60C4A">
+            <End Role="files" EntitySet="files" />
+            <End Role="uploads" EntitySet="uploads" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__folde__75A278F5" Association="Self.FK__folder_sh__folde__75A278F5">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__share__76969D2E" Association="Self.FK__folder_sh__share__76969D2E">
+            <End Role="users" EntitySet="users" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folder_sh__share__778AC167" Association="Self.FK__folder_sh__share__778AC167">
+            <End Role="users" EntitySet="users" />
+            <End Role="folder_shares" EntitySet="folder_shares" />
+          </AssociationSet>
+          <AssociationSet Name="FK__folders__owner_i__628FA481" Association="Self.FK__folders__owner_i__628FA481">
+            <End Role="users" EntitySet="users" />
+            <End Role="folders" EntitySet="folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__folde__7F2BE32F" Association="Self.FK__starred_f__folde__7F2BE32F">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="starred_folders" EntitySet="starred_folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Folder_Parent" Association="Self.FK_Folder_Parent">
+            <End Role="folders" EntitySet="folders" />
+            <End Role="folders1" EntitySet="folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__user___7A672E12" Association="Self.FK__starred_f__user___7A672E12">
+            <End Role="users" EntitySet="users" />
+            <End Role="starred_files" EntitySet="starred_files" />
+          </AssociationSet>
+          <AssociationSet Name="FK__starred_f__user___7E37BEF6" Association="Self.FK__starred_f__user___7E37BEF6">
+            <End Role="users" EntitySet="users" />
+            <End Role="starred_folders" EntitySet="starred_folders" />
+          </AssociationSet>
+          <AssociationSet Name="FK__uploads__user_id__71D1E811" Association="Self.FK__uploads__user_id__71D1E811">
+            <End Role="users" EntitySet="users" />
+            <End Role="uploads" EntitySet="uploads" />
+          </AssociationSet>
+          <EntitySet Name="activities" EntityType="DropboxDBModel.activity" />
+          <AssociationSet Name="FK_Activity_Actor" Association="DropboxDBModel.FK_Activity_Actor">
+            <End Role="user" EntitySet="users" />
+            <End Role="activity" EntitySet="activities" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Activity_User" Association="DropboxDBModel.FK_Activity_User">
+            <End Role="user" EntitySet="users" />
+            <End Role="activity" EntitySet="activities" />
+          </AssociationSet>
+          <EntitySet Name="UserDevices" EntityType="DropboxDBModel.UserDevice" />
+          <AssociationSet Name="FK_UserDevices_Users" Association="DropboxDBModel.FK_UserDevices_Users">
+            <End Role="user" EntitySet="users" />
+            <End Role="UserDevice" EntitySet="UserDevices" />
+          </AssociationSet>
+          <EntitySet Name="trash_items" EntityType="DropboxDBModel.trash_items" />
+          <EntitySet Name="feedbacks" EntityType="DropboxDBModel.feedback" />
+          <AssociationSet Name="FK_feedback_users" Association="DropboxDBModel.FK_feedback_users">
+            <End Role="user" EntitySet="users" />
+            <End Role="feedback" EntitySet="feedbacks" />
+          </AssociationSet>
+          <EntitySet Name="user_hidden_items" EntityType="DropboxDBModel.user_hidden_items" />
+          <AssociationSet Name="FK_hidden_user" Association="DropboxDBModel.FK_hidden_user">
+            <End Role="user" EntitySet="users" />
+            <End Role="user_hidden_items" EntitySet="user_hidden_items" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="activity">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="actor_id" Type="Int32" Nullable="false" />
+          <Property Name="action" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="entity_type" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="entity_id" Type="Int32" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <Property Name="is_read" Type="Boolean" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="permission" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="user" Relationship="DropboxDBModel.FK_Activity_Actor" FromRole="activity" ToRole="user" />
+          <NavigationProperty Name="user1" Relationship="DropboxDBModel.FK_Activity_User" FromRole="activity" ToRole="user" />
+        </EntityType>
+        <Association Name="FK_Activity_Actor">
+          <End Type="DropboxDBModel.user" Role="user" Multiplicity="1" />
+          <End Type="DropboxDBModel.activity" Role="activity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="activity">
+              <PropertyRef Name="actor_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Activity_User">
+          <End Type="DropboxDBModel.user" Role="user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DropboxDBModel.activity" Role="activity" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="activity">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UserDevice">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="DeviceName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="DeviceType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IPAddress" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserAgent" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="LastActive" Type="DateTime" Precision="3" />
+          <Property Name="IsActive" Type="Boolean" />
+          <NavigationProperty Name="user" Relationship="DropboxDBModel.FK_UserDevices_Users" FromRole="UserDevice" ToRole="user" />
+        </EntityType>
+        <Association Name="FK_UserDevices_Users">
+          <End Type="DropboxDBModel.user" Role="user" Multiplicity="1" />
+          <End Type="DropboxDBModel.UserDevice" Role="UserDevice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="UserDevice">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="trash_items">
+          <Key>
+            <PropertyRef Name="trash_id" />
+          </Key>
+          <Property Name="trash_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="item_type" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="original_id" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="deleted_by" Type="Int32" Nullable="false" />
+          <Property Name="deleted_at" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="feedback">
+          <Key>
+            <PropertyRef Name="feedback_id" />
+          </Key>
+          <Property Name="feedback_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="message" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="user" Relationship="DropboxDBModel.FK_feedback_users" FromRole="feedback" ToRole="user" />
+        </EntityType>
+        <Association Name="FK_feedback_users">
+          <End Type="DropboxDBModel.user" Role="user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DropboxDBModel.feedback" Role="feedback" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="feedback">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="user_hidden_items">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="item_type" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="item_id" Type="Int32" Nullable="false" />
+          <Property Name="hidden_at" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="user" Relationship="DropboxDBModel.FK_hidden_user" FromRole="user_hidden_items" ToRole="user" />
+        </EntityType>
+        <Association Name="FK_hidden_user">
+          <End Type="DropboxDBModel.user" Role="user" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="DropboxDBModel.user_hidden_items" Role="user_hidden_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="user">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="user_hidden_items">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="DropboxDBModelStoreContainer" CdmEntityContainer="DropboxDBEntities">
+          <EntitySetMapping Name="file_shares">
+            <EntityTypeMapping TypeName="DropboxDBModel.file_shares">
+              <MappingFragment StoreEntitySet="file_shares">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="file_id" ColumnName="file_id" />
+                <ScalarProperty Name="shared_to" ColumnName="shared_to" />
+                <ScalarProperty Name="shared_by" ColumnName="shared_by" />
+                <ScalarProperty Name="can_view" ColumnName="can_view" />
+                <ScalarProperty Name="can_edit" ColumnName="can_edit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="files">
+            <EntityTypeMapping TypeName="DropboxDBModel.file">
+              <MappingFragment StoreEntitySet="files">
+                <ScalarProperty Name="file_size" ColumnName="file_size" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="file_id" ColumnName="file_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="path" ColumnName="path" />
+                <ScalarProperty Name="folder_id" ColumnName="folder_id" />
+                <ScalarProperty Name="uploader_id" ColumnName="uploader_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="folder_shares">
+            <EntityTypeMapping TypeName="DropboxDBModel.folder_shares">
+              <MappingFragment StoreEntitySet="folder_shares">
+                <ScalarProperty Name="shared_at" ColumnName="shared_at" />
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="folder_id" ColumnName="folder_id" />
+                <ScalarProperty Name="shared_to" ColumnName="shared_to" />
+                <ScalarProperty Name="shared_by" ColumnName="shared_by" />
+                <ScalarProperty Name="can_view" ColumnName="can_view" />
+                <ScalarProperty Name="can_edit" ColumnName="can_edit" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="folders">
+            <EntityTypeMapping TypeName="DropboxDBModel.folder">
+              <MappingFragment StoreEntitySet="folders">
+                <ScalarProperty Name="folder_id" ColumnName="folder_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="path" ColumnName="path" />
+                <ScalarProperty Name="created_date" ColumnName="created_date" />
+                <ScalarProperty Name="created_time" ColumnName="created_time" />
+                <ScalarProperty Name="owner_id" ColumnName="owner_id" />
+                <ScalarProperty Name="parent_id" ColumnName="parent_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="starred_files">
+            <EntityTypeMapping TypeName="DropboxDBModel.starred_files">
+              <MappingFragment StoreEntitySet="starred_files">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="file_id" ColumnName="file_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="starred_folders">
+            <EntityTypeMapping TypeName="DropboxDBModel.starred_folders">
+              <MappingFragment StoreEntitySet="starred_folders">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="folder_id" ColumnName="folder_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="uploads">
+            <EntityTypeMapping TypeName="DropboxDBModel.upload">
+              <MappingFragment StoreEntitySet="uploads">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="file_id" ColumnName="file_id" />
+                <ScalarProperty Name="uploaded_at" ColumnName="uploaded_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="DropboxDBModel.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="is_active" ColumnName="is_active" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="password" ColumnName="password" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="activities">
+            <EntityTypeMapping TypeName="DropboxDBModel.activity">
+              <MappingFragment StoreEntitySet="activities">
+                <ScalarProperty Name="permission" ColumnName="permission" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="is_read" ColumnName="is_read" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="entity_id" ColumnName="entity_id" />
+                <ScalarProperty Name="entity_type" ColumnName="entity_type" />
+                <ScalarProperty Name="action" ColumnName="action" />
+                <ScalarProperty Name="actor_id" ColumnName="actor_id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserDevices">
+            <EntityTypeMapping TypeName="DropboxDBModel.UserDevice">
+              <MappingFragment StoreEntitySet="UserDevices">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="LastActive" ColumnName="LastActive" />
+                <ScalarProperty Name="UserAgent" ColumnName="UserAgent" />
+                <ScalarProperty Name="IPAddress" ColumnName="IPAddress" />
+                <ScalarProperty Name="DeviceType" ColumnName="DeviceType" />
+                <ScalarProperty Name="DeviceName" ColumnName="DeviceName" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="trash_items">
+            <EntityTypeMapping TypeName="DropboxDBModel.trash_items">
+              <MappingFragment StoreEntitySet="trash_items">
+                <ScalarProperty Name="deleted_at" ColumnName="deleted_at" />
+                <ScalarProperty Name="deleted_by" ColumnName="deleted_by" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="original_id" ColumnName="original_id" />
+                <ScalarProperty Name="item_type" ColumnName="item_type" />
+                <ScalarProperty Name="trash_id" ColumnName="trash_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="feedbacks">
+            <EntityTypeMapping TypeName="DropboxDBModel.feedback">
+              <MappingFragment StoreEntitySet="feedback">
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="feedback_id" ColumnName="feedback_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="user_hidden_items">
+            <EntityTypeMapping TypeName="DropboxDBModel.user_hidden_items">
+              <MappingFragment StoreEntitySet="user_hidden_items">
+                <ScalarProperty Name="hidden_at" ColumnName="hidden_at" />
+                <ScalarProperty Name="item_id" ColumnName="item_id" />
+                <ScalarProperty Name="item_type" ColumnName="item_type" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="id" ColumnName="id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
